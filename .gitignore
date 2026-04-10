@@ -1,0 +1,15 @@
+# System files
+.DS_Store
+Thumbs.db
+*.log
+
+# Project specific
+node_modules/
+.vscode/
+.idea/
+*.zip
+*.crx
+
+# OS metadata
+.directory
+.Trash/

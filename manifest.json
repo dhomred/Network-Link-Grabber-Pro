@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Network Link Grabber Pro",
+  "version": "1.0",
+  "description": "Professional tool for capturing and filtering network links.",
+  "permissions": [
+    "webRequest",
+    "storage",
+    "activeTab",
+    "clipboardWrite",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

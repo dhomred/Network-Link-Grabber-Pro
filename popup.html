@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Link Grabber Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Network Link Grabber Pro</h1>
+      <div class="header-controls">
+        <button id="toggleBtn" class="btn primary">إيقاف التسجيل</button>
+        <button id="clearBtn" class="btn danger">مسح السجل</button>
+      </div>
+    </header>
+
+    <div class="controls-section">
+  <div class="search-container">
+    <span class="search-icon">🔍</span>
+    
+    <input type="text" id="searchInput" placeholder="ابحث عن دومين، كلمة، أو توكن في الرابط...">
+    
+    <div class="divider"></div>
+    
+    <label class="regex-wrapper">
+      <input type="checkbox" id="regexMode">
+      <span class="regex-label">Regex</span>
+    </label>
+  </div>
+</div>
+
+      <div class="tools-row">
+        <button id="groupingBtn" class="btn">تجميع حسب الدومين</button>
+        <button id="blacklistBtn" class="btn">إدارة الاستثناءات</button>
+      </div>
+
+      <!-- Blacklist Panel (Hidden by default) -->
+      <div id="blacklistPanel" class="alert-rules-section" style="display: none;">
+        <h3>قائمة الاستثناءات (Blacklist)</h3>
+        <div class="alert-input-group">
+          <input type="text" id="blacklistInput" placeholder="أدخل الدومين (مثلاً: facebook.com)...">
+          <button id="addBlacklist" class="btn primary">إضافة</button>
+        </div>
+        <div id="blacklistList" class="active-rules"></div>
+      </div>
+      
+      <!-- Alert Rules Section -->
+      <div class="alert-rules-section">
+        <h3>قواعد التنبيه الذكية (Alert Rules)</h3>
+        <div class="alert-input-group">
+          <input type="text" id="alertKeyword" placeholder="الكلمة المفتاحية (مثلاً: token)...">
+          <div class="alert-options">
+            <label><input type="checkbox" id="soundAlert"> 🔊 صوت</label>
+            <label><input type="checkbox" id="notificationAlert"> 🔔 إشعار</label>
+            <label><input type="checkbox" id="badgeAlert"> 🔢 شارة</label>
+          </div>
+          <button id="addAlertRule" class="btn primary">إضافة قاعدة</button>
+        </div>
+        <div id="activeRulesList" class="active-rules">
+          <!-- Active rules will appear here -->
+        </div>
+      </div>
+
+      <div class="filters-row">
+        <button class="filter-btn active" data-type="all">الكل</button>
+        <button class="filter-btn" data-type="xmlhttprequest">API / Fetch</button>
+        <button class="filter-btn" data-type="image">صور</button>
+        <button class="filter-btn" data-type="media">فيديو & صوت</button>
+        <button class="filter-btn" data-type="script">JS</button>
+        <button class="filter-btn" data-type="stylesheet">CSS</button>
+        <button class="filter-btn" data-type="other">أخرى</button>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 100px;">النوع</th>
+            <th>الرابط</th>
+            <th style="width: 90px;">الوقت</th>
+            <th style="width: 160px;">إجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="linkTableBody">
+          <!-- Links will be injected here -->
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <div class="stats">
+        <span>العدد الإجمالي: <b id="totalCount">0</b></span>
+      </div>
+      <div class="export-group">
+        <button id="exportTxt" class="btn">تصدير TXT</button>
+        <button id="exportCsv" class="btn">تصدير CSV</button>
+      </div>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
