@@ -9,68 +9,131 @@
 <body>
   <div class="container">
     <header>
-      <h1>Network Link Grabber Pro</h1>
+      <div class="header-main">
+        <h1 data-i18n="appTitle">Network Link Grabber Pro</h1>
+        <div class="header-actions">
+          <button id="settingsBtn" class="icon-btn" title="Settings">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 15a3 3 0 100-6 3 3 0 000 6z" />
+              <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" />
+            </svg>
+          </button>
+        </div>
+      </div>
       <div class="header-controls">
-        <button id="toggleBtn" class="btn primary">إيقاف التسجيل</button>
-        <button id="clearBtn" class="btn danger">مسح السجل</button>
+        <button id="toggleBtn" class="btn primary" data-i18n="stopCapture">إيقاف التسجيل</button>
+        <button id="clearBtn" class="btn danger" data-i18n="clearLogs">مسح السجل</button>
       </div>
     </header>
 
+    <!-- Settings Panel (Hidden by default) -->
+    <div id="settingsPanel" class="settings-overlay" style="display: none;">
+      <div class="settings-content">
+        <div class="settings-header">
+          <h2 data-i18n="settingsTitle">الإعدادات</h2>
+          <button id="closeSettings" class="icon-btn">&times;</button>
+        </div>
+        <div class="settings-body">
+          <div class="setting-item">
+            <span data-i18n="darkMode">الوضع المظلم</span>
+            <label class="switch">
+              <input type="checkbox" id="darkModeToggle">
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="setting-item">
+            <span data-i18n="language">اللغة</span>
+            <select id="languageSelect" class="styled-select">
+              <option value="ar">العربية</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="controls-section">
-  <div class="search-container">
-    <span class="search-icon">🔍</span>
-    
-    <input type="text" id="searchInput" placeholder="ابحث عن دومين، كلمة، أو توكن في الرابط...">
-    
-    <div class="divider"></div>
-    
-    <label class="regex-wrapper">
-      <input type="checkbox" id="regexMode">
-      <span class="regex-label">Regex</span>
-    </label>
-  </div>
-</div>
+      <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="ابحث عن دومين، كلمة، أو توكن في الرابط..." data-i18n-placeholder="searchPlaceholder">
+        <div class="divider"></div>
+        <label class="regex-wrapper">
+          <input type="checkbox" id="regexMode">
+          <span class="regex-label">Regex</span>
+        </label>
+      </div>
 
       <div class="tools-row">
-        <button id="groupingBtn" class="btn">تجميع حسب الدومين</button>
-        <button id="blacklistBtn" class="btn">إدارة الاستثناءات</button>
+        <button id="groupingBtn" class="btn" data-i18n="groupByDomain">تجميع حسب الدومين</button>
+        <button id="blacklistBtn" class="btn" data-i18n="manageBlacklist">إدارة الاستثناءات</button>
+        <button id="auditLogBtn" class="btn">
+          <span data-i18n="auditLogTitle">سجل العمليات</span>
+        </button>
+        <button id="toggleAlertsBtn" class="btn">
+          <span data-i18n="alertRulesTitle">قواعد التنبيه</span>
+          <span class="icon">▼</span>
+        </button>
+      </div>
+
+      <!-- Audit Log Panel -->
+      <div id="auditPanel" class="alert-rules-section collapsible-content" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+          <h3 data-i18n="auditLogTitle" style="margin-bottom: 0;">سجل العمليات (Audit Log)</h3>
+          <button id="clearAuditBtn" class="btn danger" style="padding: 0.25rem 0.5rem; font-size: 0.7rem;" data-i18n="clearAudit">مسح السجل</button>
+        </div>
+        <div class="table-container" style="max-height: 200px; background: var(--surface);">
+          <table style="font-size: 0.75rem;">
+            <thead>
+              <tr>
+                <th data-i18n="auditAction">العملية</th>
+                <th>Details</th>
+                <th data-i18n="auditTime">الوقت</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody">
+              <!-- Logs will be injected here -->
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <!-- Blacklist Panel (Hidden by default) -->
-      <div id="blacklistPanel" class="alert-rules-section" style="display: none;">
-        <h3>قائمة الاستثناءات (Blacklist)</h3>
+      <div id="blacklistPanel" class="alert-rules-section collapsible-content" style="display: none;">
+        <h3 data-i18n="blacklistTitle">قائمة الاستثناءات (Blacklist)</h3>
         <div class="alert-input-group">
-          <input type="text" id="blacklistInput" placeholder="أدخل الدومين (مثلاً: facebook.com)...">
-          <button id="addBlacklist" class="btn primary">إضافة</button>
+          <input type="text" id="blacklistInput" placeholder="أدخل الدومين (مثلاً: facebook.com)..." data-i18n-placeholder="blacklistPlaceholder">
+          <button id="addBlacklist" class="btn primary" data-i18n="add">إضافة</button>
         </div>
         <div id="blacklistList" class="active-rules"></div>
       </div>
       
-      <!-- Alert Rules Section -->
-      <div class="alert-rules-section">
-        <h3>قواعد التنبيه الذكية (Alert Rules)</h3>
+      <!-- Alert Rules Section (Collapsible) -->
+      <div id="alertsPanel" class="alert-rules-section collapsible-content" style="display: none;">
+        <h3 data-i18n="alertRulesTitle">قواعد التنبيه الذكية (Alert Rules)</h3>
         <div class="alert-input-group">
-          <input type="text" id="alertKeyword" placeholder="الكلمة المفتاحية (مثلاً: token)...">
+          <input type="text" id="alertKeyword" placeholder="الكلمة المفتاحية (مثلاً: token)..." data-i18n-placeholder="alertKeywordPlaceholder">
           <div class="alert-options">
-            <label><input type="checkbox" id="soundAlert"> 🔊 صوت</label>
-            <label><input type="checkbox" id="notificationAlert"> 🔔 إشعار</label>
-            <label><input type="checkbox" id="badgeAlert"> 🔢 شارة</label>
+            <label><input type="checkbox" id="soundAlert"> <span data-i18n="sound">🔊 صوت</span></label>
+            <label><input type="checkbox" id="notificationAlert"> <span data-i18n="notification">🔔 إشعار</span></label>
+            <label><input type="checkbox" id="badgeAlert"> <span data-i18n="badge">🔢 شارة</span></label>
           </div>
-          <button id="addAlertRule" class="btn primary">إضافة قاعدة</button>
+          <button id="addAlertRule" class="btn primary" data-i18n="addRule">إضافة قاعدة</button>
         </div>
         <div id="activeRulesList" class="active-rules">
           <!-- Active rules will appear here -->
         </div>
       </div>
 
-      <div class="filters-row">
-        <button class="filter-btn active" data-type="all">الكل</button>
-        <button class="filter-btn" data-type="xmlhttprequest">API / Fetch</button>
-        <button class="filter-btn" data-type="image">صور</button>
-        <button class="filter-btn" data-type="media">فيديو & صوت</button>
-        <button class="filter-btn" data-type="script">JS</button>
-        <button class="filter-btn" data-type="stylesheet">CSS</button>
-        <button class="filter-btn" data-type="other">أخرى</button>
+      <div class="filters-row-container">
+        <div class="filters-row">
+          <button class="filter-btn active" data-type="all" data-i18n="filterAll">الكل</button>
+          <button class="filter-btn" data-type="xmlhttprequest">API / Fetch</button>
+          <button class="filter-btn" data-type="image" data-i18n="filterImages">صور</button>
+          <button class="filter-btn" data-type="media" data-i18n="filterMedia">فيديو & صوت</button>
+          <button class="filter-btn" data-type="script">JS</button>
+          <button class="filter-btn" data-type="stylesheet">CSS</button>
+          <button class="filter-btn" data-type="other" data-i18n="filterOther">أخرى</button>
+        </div>
       </div>
     </div>
 
@@ -78,10 +141,11 @@
       <table>
         <thead>
           <tr>
-            <th style="width: 100px;">النوع</th>
-            <th>الرابط</th>
-            <th style="width: 90px;">الوقت</th>
-            <th style="width: 160px;">إجراءات</th>
+            <th style="width: 80px;" data-i18n="colType">النوع</th>
+            <th style="width: 60px;">Status</th>
+            <th data-i18n="colUrl">الرابط</th>
+            <th style="width: 90px;" data-i18n="colTime">الوقت</th>
+            <th style="width: 210px;" data-i18n="colActions">إجراءات</th>
           </tr>
         </thead>
         <tbody id="linkTableBody">
@@ -92,11 +156,11 @@
 
     <footer>
       <div class="stats">
-        <span>العدد الإجمالي: <b id="totalCount">0</b></span>
+        <span data-i18n="totalCount">العدد الإجمالي:</span> <b id="totalCount">0</b>
       </div>
       <div class="export-group">
-        <button id="exportTxt" class="btn">تصدير TXT</button>
-        <button id="exportCsv" class="btn">تصدير CSV</button>
+        <button id="exportTxt" class="btn" data-i18n="exportTxt">تصدير TXT</button>
+        <button id="exportCsv" class="btn" data-i18n="exportCsv">تصدير CSV</button>
       </div>
     </footer>
   </div>

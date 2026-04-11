@@ -1,0 +1,37 @@
+# Government & Sensitive Sites Blocklist
+# .gov domains
+.gov
+.gov.sa
+.gov.eg
+.gov.ae
+.gov.jo
+.gov.kw
+.gov.qa
+.gov.om
+.gov.bh
+
+# Sensitive/Financial Services (Examples)
+paypal.com
+stripe.com
+binance.com
+coinbase.com
+localbitcoins.com
+
+# Banking Keywords (Partial domain matches)
+bank
+ebanking
+onlinebanking
+alrajhibank.com.sa
+alahli.com
+riyadbank.com
+sabb.com
+alinma.com
+saib.com.sa
+
+# Identity & Authentication
+iam.gov.sa
+absher.sa
+nafath.sa
+login.microsoftonline.com
+accounts.google.com
+appleid.apple.com
