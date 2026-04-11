@@ -438,7 +438,7 @@ function createLinkRow(link) {
   const tr = document.createElement('tr');
   const lang = translations[currentLang];
   const enhancedType = getEnhancedType(link);
-  const status = (link.statusCode !== null && link.statusCode !== undefined) ? link.statusCode : '';
+  const status = (link.statusCode !== null && link.statusCode !== undefined) ? link.statusCode : '---';
   let statusClass = 'status-default';
   if (status >= 200 && status < 300) statusClass = 'status-success';
   else if (status >= 400) statusClass = 'status-error';
